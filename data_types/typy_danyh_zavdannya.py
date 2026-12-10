@@ -8,6 +8,15 @@
 values = [1, True, 1.0, None, "1", b"1"]
 type_checks = (int, float, bool, str)
 
+for i in values:
+    typ_value =type(i)
+    print(typ_value)
+    for o in type_checks:
+        print(isinstance(i,o))
+
+
+
+print('2')
 # 2. Правдивість
 # Не запускаючи код, познач кожне значення як truthy або falsy.
 # Потім перевір через bool(...) і виправ свої помилки.
@@ -28,6 +37,14 @@ truth_samples = [
     range(1),
 ]
 
+truth_samples_1 = ['False', 'True', 'True', 'True', 'True', 'False','False', "True", 'False', 'True', 'False', 'False', 'False', 'True']
+
+for i in truth_samples:
+    print(bool(i) )
+
+
+
+
 # 3. None і відсутній ключ
 # Напиши вирази, які окремо відповідають на три питання:
 # ключа missing_key немає;
@@ -39,6 +56,11 @@ none_key = "a"
 empty_key = "b"
 
 
+print(missing_key not in payload)
+print(none_key in payload and payload[none_key] is None)
+print(empty_key in payload and payload[empty_key] is not None)
+
+
 # 4. Один елемент і розпакування
 # Запиши кортеж з одного числа one_number, кортеж з одного списку one_list
 # і розпакування a, *rest, b = unpack_source.
@@ -46,6 +68,16 @@ empty_key = "b"
 one_number = 1
 one_list = [1, 2]
 unpack_source = [1, 2, 3, 4]
+
+tupl_1= (one_number,)
+print(tupl_1)
+tupl_2= tuple(one_list)
+print(tupl_2)
+a, *rest, b = unpack_source
+tupl_3 = tuple(rest)
+print(tupl_3)
+tupl_4 = (1)
+print(tupl_4)
 
 # ---------------------------------------------------------------------------
 # Середні
@@ -57,6 +89,15 @@ unpack_source = [1, 2, 3, 4]
 repeated = [[]] * 3
 separate = [[] for _ in range(3)]
 
+''''Перший вираз з множення створить один список в памяті'''
+''''Другий вираз  створить 3 окремі списки в памяті'''
+
+repeated[0].append(1)
+print(repeated)
+
+separate[0].append(1)
+print(separate)
+
 
 # 6. Поверхнева копія
 # Зроби копію config через dict.copy(), зміни вкладене поле port у копії
@@ -64,6 +105,21 @@ separate = [[] for _ in range(3)]
 # На flat_config покажи випадок, де глибока копія зайва.
 config = {"db": {"host": "localhost", "port": 5432}}
 flat_config = {"host": "localhost", "port": 5432}
+
+
+copy_config_1= dict.copy(config)
+copy_config_1['db']['port']=5555
+print(copy_config_1)
+print(config)
+
+
+import copy
+copy_config_2=copy.deepcopy(config)
+copy_config_2['db']['port']=6666
+print(copy_config_2)
+print(config)
+
+
 
 # 7. Ключі словника
 # Спробуй кожен елемент key_candidates використати як ключ словника.
@@ -81,4 +137,3 @@ key_candidates = [
 
 
 
-print("234")
