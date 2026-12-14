@@ -8,11 +8,11 @@
 values = [1, True, 1.0, None, "1", b"1"]
 type_checks = (int, float, bool, str)
 
-for i in values:
-    typ_value =type(i)
-    print(typ_value)
-    for o in type_checks:
-        print(isinstance(i,o))
+for value in values:
+    print(type(value))
+    for type_of in type_checks:
+        print(isinstance(value, type_of))
+
 
 
 
@@ -37,10 +37,28 @@ truth_samples = [
     range(1),
 ]
 
-truth_samples_1 = ['False', 'True', 'True', 'True', 'True', 'False','False', "True", 'False', 'True', 'False', 'False', 'False', 'True']
+truth_samples = [
+    0,#Falsy
+    0.0,#Falsy
+    -1,#Truthy
+    "0",#Truthy
+    "False",#Truthy
+    None,#Falsy
+    [],#Falsy
+    [0],#Truthy
+    (),#Falsy
+    (0,),#Truthy
+    {},#Falsy
+    set(),#Falsy
+    range(0),#Falsy
+    range(1),#Truthy
+]
 
-for i in truth_samples:
-    print(bool(i) )
+
+for val in truth_samples:
+    print(bool(val))
+
+
 
 
 
@@ -69,15 +87,14 @@ one_number = 1
 one_list = [1, 2]
 unpack_source = [1, 2, 3, 4]
 
-tupl_1= (one_number,)
-print(tupl_1)
-tupl_2= tuple(one_list)
-print(tupl_2)
+tupl_one_number= (one_number,)
+print(tupl_one_number)
+tupl_one_list = tuple(one_list)
+print(tupl_one_list)
 a, *rest, b = unpack_source
-tupl_3 = tuple(rest)
-print(tupl_3)
-tupl_4 = (1)
-print(tupl_4)
+new_tupl =rest
+print(new_tupl)
+
 
 # ---------------------------------------------------------------------------
 # Середні
@@ -125,14 +142,20 @@ print(config)
 # Спробуй кожен елемент key_candidates використати як ключ словника.
 # Для кожного запиши: підходить чи ні і чому.
 key_candidates = [
-    1,
-    "a",
-    (1, 2),
-    [1],
-    (1, [2]),
-    frozenset([1]),
-    {1},
-]
+    1, # Yes
+    "a",# Yes
+    (1, 2),# Yes
+    [1],#No unhashable type
+    (1, [2]),#No unhashable type
+    frozenset([1]),#No unhashable type
+    {1},# Yes unhashable type
+    ]
+
+new_dict={}
+for value in key_candidates:
+    new_dict[value]=1
+
+print(new_dict)
 
 
 
